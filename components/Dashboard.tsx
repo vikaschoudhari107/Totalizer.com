@@ -16,7 +16,19 @@ interface DashboardProps {
   initialRole?: 'operator' | 'pro';
 }
 
-const mockReadings: Reading[] = [
+const mockReadings: Reading[] = [  const [readings, setReadings] = useState<Reading[]>([]);
+
+  useEffect(() => {
+    async function loadReadings() {
+      const { data } = await supabase
+        .from('readings')
+        .select('*');
+      if (data) setReadings(data);
+    }
+    loadReadings();
+  }, []);
+
+
   { id: '1', unit: 'ETP', flowRate: '420.5 m³/h', ph: 7.2, cod: 180, timestamp: '10:00 AM' },
   { id: '2', unit: 'WTP', flowRate: '315.0 m³/h', ph: 7.0, cod: 12, timestamp: '10:05 AM' },
   { id: '3', unit: 'STP', flowRate: '210.0 m³/h', ph: 6.8, cod: 85, timestamp: '10:10 AM' },
