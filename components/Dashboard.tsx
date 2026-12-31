@@ -1,3 +1,6 @@
+import { supabase } from
+ '../lib/supabase';
+
 import React, { useState } from 'react';
 
 interface Reading {
